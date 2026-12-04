@@ -75,3 +75,10 @@ Les pages légales étaient hors périmètre du brief V10. Cette page a été aj
   - `css/accessibilite.css` n’a pas été modifié.
 - `tools/verifier-site.py` : contrôle du lien Favoris et du panneau au clavier.
 
+### Emplacement du bouton Favoris Google (révision)
+
+- Le bouton est retiré de la section Édition 2026, où il venait en troisième position, dans une section consacrée à l’édition passée.
+- Il est maintenant dans l’écran de confirmation de réservation, bloc « Restez informé ! ». Quand les rappels par e-mail ne sont pas acceptés, le texte le présente comme une autre façon de suivre les annonces (`js/script.js`, `renderMailSchedule`).
+- Un lien discret est ajouté à côté de « Horaires : À confirmer » dans les Infos pratiques.
+- Le site n’a pas de mesure d’audience : l’efficacité de ces emplacements n’est pas mesurée.
+
