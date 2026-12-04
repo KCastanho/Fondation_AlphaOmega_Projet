@@ -146,6 +146,10 @@ def serveur():
     return httpd, f'http://127.0.0.1:{httpd.server_address[1]}/'
 
 
+def lien_favoris():
+    return 'https://www.google.com/preferences/favorites?q=alphaomegafondation.com'
+
+
 def surveiller(page, erreurs):
     page.on('console', lambda m: m.type == 'error' and erreurs.append('console : ' + m.text))
     page.on('pageerror', lambda e: erreurs.append('exception : ' + str(e)))
@@ -257,6 +261,10 @@ def parcours(b, base):
     page.fill('#questionText', 'Comment aider les jeunes à choisir leur orientation ?')
     page.click('#questionForm button[type=submit]')
     verifier('Question reçue' in (page.text_content('#questionFeedback') or ''), 'question proposée')
+
+    # Bouton Favoris Google du pied de page
+    pied = page.locator('.footer .footer-favorite a')
+    verifier(pied.count() == 1 and pied.get_attribute('href') == lien_favoris(), 'pied de page : bouton Favoris Google')
 
     # Lien Favoris Google à côté des horaires
     lien = page.locator('#infos .detail-link')
