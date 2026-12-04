@@ -1,0 +1,296 @@
+/* =====================================================================
+   Grand Forum de l'Éducation 2027 — Design tokens (V10)
+   Trois niveaux :
+   1. Primitives : valeurs brutes de la charte AlphaOmega.
+   2. Rôles : ce que fait la couleur dans l'interface (surface, texte,
+      action, bordure, focus). style.css n'utilise QUE ces rôles.
+   3. Thème sombre : il redéfinit uniquement les rôles.
+   Les primitives gardent leurs noms historiques (--purple, --teal,
+   --ink, --cream, --blue, --lilac, --light, --border) : le module
+   d'accessibilité les redéfinit en mode « contraste renforcé ».
+   Ce mode impose toujours un rendu clair, d'où :not(.a11y-contrast)
+   sur les blocs sombres.
+   Points de rupture (non variables en CSS) : 480 · 768 · 1024 · 1200 px.
+   ===================================================================== */
+:root {
+  color-scheme: light;
+
+  /* ---------- 1. Primitives : couleurs de la charte ---------- */
+  --purple: #5219ad;        /* Violet AlphaOmega — 10:1 sur blanc   */
+  --purple-deep: #35186d;   /* Violet profond — 14:1 sur blanc       */
+  --ink: #35186d;           /* Texte courant (alias historique)      */
+  --night: #271b36;         /* Texte très foncé, toast               */
+  --cream: #fff5de;         /* Crème — fond chaleureux               */
+  --paper: #fffdf6;         /* Papier — champs sur fond crème        */
+  --teal: #005e5e;          /* Sarcelle — 7,6:1 sur blanc, focus     */
+  --teal-dark: #003f3f;     /* Sarcelle foncée — survol              */
+  --blue: #ebf6ff;          /* Bleu glacier clair                     */
+  --lilac: #f0f0ff;         /* Lilas clair                            */
+  --glacier: #e7fafe;       /* Glacier (commun avec le site 2026)     */
+  --sand: #f7f7e6;          /* Sable clair                            */
+  --light: #f3f5f5;         /* Gris de fond                           */
+  --bordeaux: #991859;      /* Bordeaux (couleur du site 2026) — 8:1 */
+  --plum: #620f54;          /* Prune — 12:1 sur blanc                 */
+  --grey-700: #424237;      /* Texte secondaire — 10:1 sur blanc      */
+  --grey-600: #595959;      /* Texte désactivé — 7:1 sur blanc        */
+  --line-strong: #75648c;   /* Bordure de composant — 5,3:1 (≥ 3:1)   */
+  --border: #b4a7c7;        /* Filet décoratif, jamais seul repère    */
+  --white: #fff;
+
+  /* ---------- 2. Rôles (thème clair) ---------- */
+  /* Surfaces */
+  --surface-page: var(--white);
+  --surface-warm: var(--cream);       /* hero, en-tête, mur, pied de page   */
+  --surface-cool: var(--blue);        /* section « duo »                    */
+  --surface-lilac: var(--lilac);      /* section « Édition 2026 »           */
+  --surface-muted: var(--light);      /* section programme                  */
+  --surface-raised: var(--white);     /* cartes, panneau, billet, modale    */
+  --surface-field: var(--white);
+  --surface-field-warm: var(--paper);
+  --surface-brand: var(--purple);     /* bandeau, parcours, appel final     */
+  --surface-deep: var(--purple-deep); /* encart chiffres 2026               */
+  --surface-inverse: var(--night);    /* toast                              */
+  --surface-disabled: #e5e5e5;
+  --surface-disabled-checked: #d2d2d2;
+  /* Textes */
+  --text: var(--ink);
+  --text-muted: var(--grey-700);
+  --text-brand: var(--purple);
+  --text-brand-strong: var(--purple-deep);
+  --text-on-brand: var(--cream);
+  --text-on-deep: var(--lilac);
+  --text-teal: var(--teal);
+  --text-danger: var(--bordeaux);
+  --text-inverse: var(--white);
+  --text-disabled: var(--grey-600);
+  /* Actions */
+  --action: var(--purple);
+  --action-hover: var(--purple-deep);
+  --on-action: var(--white);
+  --action-light: var(--cream);         /* bouton clair sur surface de marque */
+  --action-light-hover: var(--white);
+  --on-action-light: var(--purple);
+  --action-teal: var(--teal);
+  --action-teal-hover: var(--teal-dark);
+  --on-action-teal: var(--white);
+  /* Bordures */
+  --border-field: var(--line-strong);
+  --border-rule: var(--border);
+  --border-card: #e1dce5;
+  --border-brand-soft: #5219ad26;
+  --border-brand-medium: #5219ad40;
+  --border-teal-soft: #005e5e40;
+  --border-on-deep: #f0f0ff55;
+  --border-disabled: #a6a6a6;
+  --border-disabled-checked: #888;
+  --check-disabled: #777;
+  /* Focus */
+  --focus: var(--teal);
+  --focus-halo: var(--white);
+  --focus-on-brand: var(--cream);
+  --focus-halo-on-brand: var(--purple-deep);
+  /* Divers */
+  --backdrop: #271b3699;
+  --logo-filter: none;
+  /* Cartes de profil : fond / texte */
+  --aud-1-bg: var(--cream);   --aud-1-fg: var(--purple);
+  --aud-2-bg: var(--blue);    --aud-2-fg: var(--teal);
+  --aud-3-bg: var(--lilac);   --aud-3-fg: var(--purple-deep);
+  --aud-4-bg: var(--sand);    --aud-4-fg: var(--plum);
+  --aud-5-bg: var(--light);   --aud-5-fg: var(--purple-deep);
+  --aud-6-bg: var(--glacier); --aud-6-fg: var(--bordeaux);
+
+  /* ---------- Typographie ---------- */
+  /* Polices système : zéro requête, rendu immédiat. La police propriétaire
+     du Brandbook pourra être auto-hébergée en WOFF2 (font-display: swap). */
+  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, Arial, Helvetica, sans-serif;
+  --font-display: Impact, "Haettenschweiler", "Arial Narrow Bold", "Arial Narrow", "Roboto Condensed", "Arial Black", sans-serif;
+  --fw-regular: 400;
+  --fw-bold: 700;
+  --fw-black: 800;
+  /* Échelle fluide, plancher 16 px pour tout texte (choix d'accessibilité). */
+  --fs-100: 1rem;                                          /* 16 : méta, libellés, petits textes */
+  --fs-200: 1.0625rem;                                     /* 17 : texte courant confortable    */
+  --fs-300: clamp(1.125rem, 1.05rem + .35vw, 1.25rem);     /* 18→20 : chapô                     */
+  --fs-400: clamp(1.375rem, 1.2rem + .8vw, 1.75rem);       /* 22→28 : titres h3, cartes         */
+  --fs-500: clamp(1.5rem, 1.15rem + 1.6vw, 1.875rem);      /* 24→30 : question du hero          */
+  --fs-600: clamp(2rem, 1.1rem + 4vw, 4rem);               /* 32→64 : titres h2                 */
+  --fs-700: clamp(2.75rem, 1rem + 9.5vw, 7.75rem);         /* 52→124 : h1 display               */
+  --lh-body: 1.55;
+  --lh-heading: 1.08;
+  --lh-display: .92;
+  --tracking-heading: -.03em;
+
+  /* ---------- Espacements (base 4 px) ---------- */
+  --space-1: .25rem;  /* 4  */
+  --space-2: .5rem;   /* 8  */
+  --space-3: .75rem;  /* 12 */
+  --space-4: 1rem;    /* 16 */
+  --space-5: 1.5rem;  /* 24 */
+  --space-6: 2rem;    /* 32 */
+  --space-7: 3rem;    /* 48 */
+  --space-8: 4rem;    /* 64 */
+  --space-9: 6rem;    /* 96 */
+  --section-pad: clamp(3rem, 2rem + 4vw, 5.625rem);  /* 48 → 90 */
+
+  /* ---------- Grille ---------- */
+  /* 4 colonnes (mobile) · 8 (≥ 768) · 12 (≥ 1024), gouttière fluide. */
+  --container-max: 78.75rem;                          /* 1260 px */
+  --gutter: clamp(1rem, .4rem + 3vw, 3rem);           /* 16 → 48 */
+  --grid-gap: clamp(.75rem, .5rem + 1vw, 1.5rem);
+
+  /* ---------- Formes, élévation, mouvement ---------- */
+  --radius-s: 4px;
+  --radius-m: 8px;
+  --radius-pill: 999px;
+  --shadow-1: 0 6px 15px #271b3625;
+  --shadow-2: 0 20px 70px #00000044;
+  --shadow-ticket: 0 8px 25px #005e5e15;
+  --dur-fast: 150ms;
+  --dur: 200ms;
+  --ease: cubic-bezier(.2, .7, .3, 1);
+
+  /* ---------- Interaction ---------- */
+  --target-min: 44px;   /* cible tactile (WCAG 2.5.5 AAA, 2.5.8 AA = 24 px) */
+  --focus-width: 3px;
+  --focus-offset: 3px;
+  --header-h: 64px;
+
+  /* ---------- Couches ---------- */
+  --z-nav: 20;
+  --z-fab: 95;
+  --z-toast: 100;
+  --z-skip: 200;
+}
+
+@media (min-width: 768px) {
+  :root { --header-h: 76px; }
+}
+
+/* ---------- 3. Thème sombre ----------
+   Deux déclencheurs, mêmes valeurs :
+   - choix explicite : <html data-theme="dark"> (bouton de l'en-tête) ;
+   - préférence système, tant que l'utilisateur n'a rien choisi.
+   Contrastes vérifiés : textes ≥ 7,9:1, bordures de champs ≥ 5,2:1. */
+:root[data-theme="dark"]:not(.a11y-contrast) {
+  color-scheme: dark;
+  --surface-page: #15111c;
+  --surface-warm: #211a2b;
+  --surface-cool: #10232a;
+  --surface-lilac: #1d1934;
+  --surface-muted: #1b1922;
+  --surface-raised: #241e2f;
+  --surface-field: #110e17;
+  --surface-field-warm: #1a1424;
+  --surface-brand: #33157a;
+  --surface-deep: #271052;
+  --surface-inverse: #efe9f7;
+  --surface-disabled: #2b2733;
+  --surface-disabled-checked: #3a3542;
+  --text: #efe9f7;
+  --text-muted: #c5bdd1;
+  --text-brand: #c7b0ff;
+  --text-brand-strong: #ddd0ff;
+  --text-on-brand: #fff5de;
+  --text-on-deep: #ebe7ff;
+  --text-teal: #7fd8d1;
+  --text-danger: #ff9cc2;
+  --text-inverse: #15111c;
+  --text-disabled: #a49cae;
+  --action: #c7b0ff;
+  --action-hover: #e0d4ff;
+  --on-action: #1b0f38;
+  --action-light: #fff5de;
+  --action-light-hover: #ffffff;
+  --on-action-light: #33157a;
+  --action-teal: #7fd8d1;
+  --action-teal-hover: #a6e8e2;
+  --on-action-teal: #0b2422;
+  --border-field: #9a8cb3;
+  --border-rule: #4a4058;
+  --border-card: #3a3247;
+  --border-brand-soft: #c7b0ff2e;
+  --border-brand-medium: #c7b0ff4d;
+  --border-teal-soft: #7fd8d14d;
+  --border-on-deep: #ebe7ff40;
+  --border-disabled: #5d5668;
+  --border-disabled-checked: #8a8296;
+  --check-disabled: #8a8296;
+  --focus: #7fd8d1;
+  --focus-halo: #15111c;
+  --focus-on-brand: #fff5de;
+  --focus-halo-on-brand: #1b0f38;
+  --backdrop: #000000b3;
+  --logo-filter: brightness(0) invert(94%);
+  --shadow-1: 0 6px 15px #00000099;
+  --shadow-2: 0 20px 70px #000000cc;
+  --shadow-ticket: 0 8px 25px #00000066;
+  --aud-1-bg: #2a2036; --aud-1-fg: #d4c2ff;
+  --aud-2-bg: #10292f; --aud-2-fg: #7fd8d1;
+  --aud-3-bg: #211d3a; --aud-3-fg: #cfc4ff;
+  --aud-4-bg: #28231a; --aud-4-fg: #f2b3df;
+  --aud-5-bg: #221f2a; --aud-5-fg: #dcd2ea;
+  --aud-6-bg: #0f282e; --aud-6-fg: #ff9cc2;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]):not(.a11y-contrast) {
+    color-scheme: dark;
+    --surface-page: #15111c;
+    --surface-warm: #211a2b;
+    --surface-cool: #10232a;
+    --surface-lilac: #1d1934;
+    --surface-muted: #1b1922;
+    --surface-raised: #241e2f;
+    --surface-field: #110e17;
+    --surface-field-warm: #1a1424;
+    --surface-brand: #33157a;
+    --surface-deep: #271052;
+    --surface-inverse: #efe9f7;
+    --surface-disabled: #2b2733;
+    --surface-disabled-checked: #3a3542;
+    --text: #efe9f7;
+    --text-muted: #c5bdd1;
+    --text-brand: #c7b0ff;
+    --text-brand-strong: #ddd0ff;
+    --text-on-brand: #fff5de;
+    --text-on-deep: #ebe7ff;
+    --text-teal: #7fd8d1;
+    --text-danger: #ff9cc2;
+    --text-inverse: #15111c;
+    --text-disabled: #a49cae;
+    --action: #c7b0ff;
+    --action-hover: #e0d4ff;
+    --on-action: #1b0f38;
+    --action-light: #fff5de;
+    --action-light-hover: #ffffff;
+    --on-action-light: #33157a;
+    --action-teal: #7fd8d1;
+    --action-teal-hover: #a6e8e2;
+    --on-action-teal: #0b2422;
+    --border-field: #9a8cb3;
+    --border-rule: #4a4058;
+    --border-card: #3a3247;
+    --border-brand-soft: #c7b0ff2e;
+    --border-brand-medium: #c7b0ff4d;
+    --border-teal-soft: #7fd8d14d;
+    --border-on-deep: #ebe7ff40;
+    --border-disabled: #5d5668;
+    --border-disabled-checked: #8a8296;
+    --check-disabled: #8a8296;
+    --focus: #7fd8d1;
+    --focus-halo: #15111c;
+    --focus-on-brand: #fff5de;
+    --focus-halo-on-brand: #1b0f38;
+    --backdrop: #000000b3;
+    --logo-filter: brightness(0) invert(94%);
+    --shadow-1: 0 6px 15px #00000099;
+    --shadow-2: 0 20px 70px #000000cc;
+    --shadow-ticket: 0 8px 25px #00000066;
+    --aud-1-bg: #2a2036; --aud-1-fg: #d4c2ff;
+    --aud-2-bg: #10292f; --aud-2-fg: #7fd8d1;
+    --aud-3-bg: #211d3a; --aud-3-fg: #cfc4ff;
+    --aud-4-bg: #28231a; --aud-4-fg: #f2b3df;
+    --aud-5-bg: #221f2a; --aud-5-fg: #dcd2ea;
+    --aud-6-bg: #0f282e; --aud-6-fg: #ff9cc2;
+  }
+}
