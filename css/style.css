@@ -375,6 +375,29 @@ a, button, input, select, textarea, summary { scroll-margin-block: calc(var(--he
 .footer-nav ul { display: grid; gap: var(--space-1); margin: 0; padding: 0; list-style: none; }
 .footer-nav a { display: inline-flex; align-items: center; min-height: var(--target-min); }
 .footer .btn.secondary { border-color: currentColor; color: inherit; text-decoration: none; }
+.footer-nav a[aria-current="page"] { font-weight: var(--fw-bold); }
+
+/* Page de contenu (mentions légales et confidentialité) */
+.nav-simple .brand { margin-right: auto; }
+.legal-head { padding-block: var(--section-pad) var(--space-6); background: var(--surface-warm); color: var(--text-brand); }
+.legal-head h1 { margin: var(--space-4) 0; font-size: var(--fs-600); font-weight: var(--fw-black); overflow-wrap: anywhere; }
+.legal-lead { max-width: 44rem; font-size: var(--fs-300); }
+.legal-head .small { margin-top: var(--space-3); color: var(--text-brand); }
+.legal { max-width: 52rem; padding-bottom: var(--section-pad); }
+.legal section { padding-block: var(--space-6); border-top: 1px solid var(--border-rule); }
+.legal section:first-child { border-top: 0; }
+.legal h2 { margin-bottom: var(--space-4); font-size: var(--fs-500); color: var(--text-brand); }
+.legal h3 { margin: var(--space-5) 0 var(--space-2); font-size: var(--fs-300); }
+.legal p + p, .legal p + ul, .legal-scroll + p { margin-top: var(--space-3); }
+.legal ul { margin: var(--space-3) 0 0; padding-left: var(--space-5); }
+.legal li + li { margin-top: var(--space-1); }
+.legal a { color: var(--text-brand); text-decoration: underline; overflow-wrap: anywhere; }
+.legal p > a:only-child { display: inline-flex; align-items: center; min-height: var(--target-min); }
+.legal code { font-family: var(--font-mono); font-size: .95em; }
+.legal-scroll { margin-top: var(--space-3); overflow-x: auto; }
+.legal-table { width: 100%; min-width: 32rem; border-collapse: collapse; }
+.legal-table th, .legal-table td { padding: var(--space-2) var(--space-3); border-top: 1px solid var(--border-card); text-align: left; vertical-align: top; }
+.legal-table th { color: var(--text-brand); }
 
 /* ---------- 5. Fenêtres modales ---------- */
 dialog {

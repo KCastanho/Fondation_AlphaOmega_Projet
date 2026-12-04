@@ -24,6 +24,7 @@ Puis ouvrir `http://localhost:8000`. Aucun `npm install` n’est nécessaire. Ar
 grand-forum-education-2027-mobile-first/
 ├── index.html             # Structure et contenu
 ├── styleguide.html        # Guide de style vivant (tokens, composants, rôles clair / sombre), noindex
+├── mentions-legales.html  # Mentions légales et confidentialité (champs « [À compléter] » à renseigner)
 ├── css/
 │   ├── tokens.css         # Design tokens : primitives, rôles de couleur, thème sombre, typo, espacements
 │   ├── style.css          # Styles mobile-first (n'utilise que les tokens)
@@ -92,4 +93,4 @@ python3 -m pip install playwright && python3 -m playwright install chromium
 python3 tools/verifier-site.py
 ```
 
-`verifier-site.py` contrôle `index.html` et `styleguide.html` en thème clair et sombre à 320, 375, 768 et 1 280 px. Il vérifie l’absence de débordement horizontal et d’erreur de console, les contrastes (4,5:1, ou 3:1 pour les grands textes), les cibles de 24 px minimum, la hiérarchie des titres, les libellés et les identifiants. Il joue ensuite les parcours principaux (menu, cartes de profil, groupe de 6, contrôle de majorité, filtres, favoris, vote, question, avis), le contraste renforcé avec un zoom équivalent à 200 % et les scénarios du thème sombre. Il se termine avec le code 0 si tout passe.
+`verifier-site.py` contrôle `index.html`, `styleguide.html` et `mentions-legales.html` en thème clair et sombre à 320, 375, 768 et 1 280 px. Il vérifie l’absence de débordement horizontal et d’erreur de console, les contrastes (4,5:1, ou 3:1 pour les grands textes), les cibles de 24 px minimum, la hiérarchie des titres, les libellés et les identifiants. Il joue ensuite les parcours principaux (menu, cartes de profil, groupe de 6, contrôle de majorité, filtres, favoris, vote, question, avis), le contraste renforcé avec un zoom équivalent à 200 % et les scénarios du thème sombre. Il se termine avec le code 0 si tout passe.
