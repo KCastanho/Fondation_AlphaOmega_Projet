@@ -222,6 +222,12 @@ def parcours(b, base):
     page.click('#regForm button[type=submit]')
     merci = page.text_content('#thanks') or ''
     verifier('pour 6 personnes' in merci, f'réservation : confirmation « {merci.strip()[:80]} »')
+    fav = page.locator('#regSuccess .google-favorite a')
+    verifier(fav.is_visible() and fav.get_attribute('href') == 'https://www.google.com/preferences/favorites?q=alphaomegafondation.com' and fav.get_attribute('target') == '_blank',
+             'confirmation : bouton Favoris Google visible')
+    verifier('pas choisi les rappels' in (page.text_content('#googleFavoriteHelp') or ''),
+             'confirmation sans rappels : le bouton Favoris est proposé comme alternative')
+    audit(page, 'fenêtre de confirmation 375px')
     page.click('#regDone')
 
     # Étudiant mineur puis majeur
@@ -252,10 +258,9 @@ def parcours(b, base):
     page.click('#questionForm button[type=submit]')
     verifier('Question reçue' in (page.text_content('#questionFeedback') or ''), 'question proposée')
 
-    # Bouton Favoris Google
-    fav = page.locator('.google-favorite a')
-    verifier(fav.count() == 1 and fav.get_attribute('href') == 'https://www.google.com/preferences/favorites?q=alphaomegafondation.com'
-             and fav.get_attribute('target') == '_blank', 'bouton Favoris Google : lien vers les préférences de sources')
+    # Lien Favoris Google à côté des horaires
+    lien = page.locator('#infos .detail-link')
+    verifier(lien.count() == 1 and lien.get_attribute('href') == 'https://www.google.com/preferences/favorites?q=alphaomegafondation.com', 'infos pratiques : lien Favoris Google près des horaires')
 
     # Questionnaire de satisfaction
     page.click('#openFeedback')

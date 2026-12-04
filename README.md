@@ -55,7 +55,7 @@ grand-forum-education-2027-mobile-first/
 - Mur des Questions : votes locaux, proposition de question simulée.
 - Feedback : questionnaire de démonstration, accessible en mode test avant le 14 octobre 2027.
 - Navigation au clavier, focus visible, menu mobile et formulaires responsives.
-- Bouton « Ajouter la fondation à mes favoris Google » (section Édition 2026) : ouvre la page Google des sources favorites (`google.com/preferences/favorites?q=alphaomegafondation.com`).
+- Favoris Google : bouton dans l’écran de confirmation de réservation (mis en avant quand les rappels par e-mail sont refusés) et lien discret à côté des horaires. Ils ouvrent la page Google des sources favorites (`google.com/preferences/favorites?q=alphaomegafondation.com`).
 - Thème sombre : suit la préférence du système ; le bouton de l’en-tête force clair ou sombre (choix mémorisé, clé `gfe27-theme`). Le contraste renforcé du module impose le thème clair.
 
 ## Limites de la démonstration
