@@ -113,6 +113,24 @@
       if (!panel.hidden && !panel.contains(e.target) && !fab.contains(e.target)) setOpen(false, false);
     });
 
+    // Clavier : Entrée coche ou décoche les cases (comme Espace) ;
+    // Tab et Maj+Tab bouclent dans le panneau tant qu’il est ouvert (Échap le ferme).
+    panel.addEventListener('keydown', (e) => {
+      const t = e.target;
+      if (e.key === 'Enter' && t.matches('input[type="checkbox"]') && !t.disabled) {
+        e.preventDefault();
+        t.click(); // déclenche l’événement change, comme un clic
+        return;
+      }
+      if (e.key !== 'Tab') return;
+      const items = [...panel.querySelectorAll('button, input, select, textarea, a[href]')]
+        .filter((el) => !el.disabled && el.getClientRects().length > 0);
+      if (!items.length) return;
+      const first = items[0], last = items[items.length - 1];
+      if (e.shiftKey && (t === first || t === q('#a11yTitle'))) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && t === last) { e.preventDefault(); first.focus(); }
+    });
+
     /* ---------- 4. Affichage ---------- */
     for (const k in TOGGLES) {
       q('#a11y' + cap(k)).addEventListener('change', (e) => { prefs[k] = e.target.checked; apply(); save(); });

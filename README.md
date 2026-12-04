@@ -55,6 +55,7 @@ grand-forum-education-2027-mobile-first/
 - Mur des Questions : votes locaux, proposition de question simulée.
 - Feedback : questionnaire de démonstration, accessible en mode test avant le 14 octobre 2027.
 - Navigation au clavier, focus visible, menu mobile et formulaires responsives.
+- Bouton « Ajouter la fondation à mes favoris Google » (section Édition 2026) : ouvre la page Google des sources favorites (`google.com/preferences/favorites?q=alphaomegafondation.com`).
 - Thème sombre : suit la préférence du système ; le bouton de l’en-tête force clair ou sombre (choix mémorisé, clé `gfe27-theme`). Le contraste renforcé du module impose le thème clair.
 
 ## Limites de la démonstration
@@ -93,4 +94,4 @@ python3 -m pip install playwright && python3 -m playwright install chromium
 python3 tools/verifier-site.py
 ```
 
-`verifier-site.py` contrôle `index.html`, `styleguide.html` et `mentions-legales.html` en thème clair et sombre à 320, 375, 768 et 1 280 px. Il vérifie l’absence de débordement horizontal et d’erreur de console, les contrastes (4,5:1, ou 3:1 pour les grands textes), les cibles de 24 px minimum, la hiérarchie des titres, les libellés et les identifiants. Il joue ensuite les parcours principaux (menu, cartes de profil, groupe de 6, contrôle de majorité, filtres, favoris, vote, question, avis), le contraste renforcé avec un zoom équivalent à 200 % et les scénarios du thème sombre. Il se termine avec le code 0 si tout passe.
+`verifier-site.py` contrôle `index.html`, `styleguide.html` et `mentions-legales.html` en thème clair et sombre à 320, 375, 768 et 1 280 px. Il vérifie l’absence de débordement horizontal et d’erreur de console, les contrastes (4,5:1, ou 3:1 pour les grands textes), les cibles de 24 px minimum, la hiérarchie des titres, les libellés et les identifiants. Il joue ensuite les parcours principaux (menu, cartes de profil, groupe de 6, contrôle de majorité, filtres, favoris, vote, question, avis), le contraste renforcé avec un zoom équivalent à 200 %, l’usage du panneau d’accessibilité au clavier et les scénarios du thème sombre. Il se termine avec le code 0 si tout passe.

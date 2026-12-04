@@ -353,6 +353,12 @@ a, button, input, select, textarea, summary { scroll-margin-block: calc(var(--he
 .replay-number { font-size: clamp(70px, 12vw, 150px); font-weight: 900; line-height: .95; }
 .replay-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); margin-top: var(--space-2); padding-top: var(--space-3); border-top: 1px solid var(--border-on-deep); }
 .replay-stats strong { display: block; font-size: var(--fs-400); }
+/* Bouton « Favoris Google » (préférences de sources de Google Recherche et Discover) */
+.google-favorite { display: grid; gap: var(--space-2); padding-top: var(--space-4); border-top: 1px solid var(--border-brand-medium); }
+.google-favorite .btn { justify-self: start; background: var(--surface-raised); }
+.google-favorite .btn:hover { background: var(--surface-warm); }
+.google-favorite svg { flex: none; width: 20px; height: 20px; }
+.google-favorite .small { max-width: 34rem; }
 
 /* Infos pratiques */
 .details { display: grid; margin: var(--space-5) 0; }
