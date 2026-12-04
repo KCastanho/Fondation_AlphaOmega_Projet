@@ -104,6 +104,7 @@
   /* Polices système : zéro requête, rendu immédiat. La police propriétaire
      du Brandbook pourra être auto-hébergée en WOFF2 (font-display: swap). */
   --font-body: system-ui, -apple-system, "Segoe UI", Roboto, Arial, Helvetica, sans-serif;
+  --font-mono: ui-monospace, Menlo, Consolas, monospace;
   --font-display: Impact, "Haettenschweiler", "Arial Narrow Bold", "Arial Narrow", "Roboto Condensed", "Arial Black", sans-serif;
   --fw-regular: 400;
   --fw-bold: 700;

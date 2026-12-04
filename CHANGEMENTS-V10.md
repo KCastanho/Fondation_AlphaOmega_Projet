@@ -53,3 +53,14 @@ Arborescence mise à jour, thème sombre, outils de développement.
 ## Fichiers non modifiés
 
 `css/accessibilite.css` et `js/accessibilite.js`.
+
+## Après le lot A : mentions légales et confidentialité
+
+Les pages légales étaient hors périmètre du brief V10. Cette page a été ajoutée ensuite, à la demande de l’équipe.
+
+- `mentions-legales.html` (nouveau) : éditeur (équipe étudiante), directeur ou directrice de la publication, hébergement (GitHub Pages), propriété intellectuelle, données personnelles et confidentialité, accessibilité. La politique de confidentialité est intégrée à la page : aucune donnée collectée, quatre clés de stockage local détaillées, journaux de l’hébergeur, synthèse vocale, liens externes, droits et CNIL.
+- **À compléter avant mise en ligne** : l’établissement, les membres de l’équipe, le directeur ou la directrice de la publication et l’adresse de contact (repères « [À compléter : …] »).
+- `index.html` : lien « Mentions légales et confidentialité » dans le plan du site du pied de page ; espaces insécables à l’intérieur des guillemets.
+- `css/style.css` : styles de la page de contenu (rôles et tokens uniquement, liens isolés à 44 px). `css/tokens.css` : `--font-mono`.
+- `tools/verifier-site.py` : la page est incluse dans les contrôles.
+

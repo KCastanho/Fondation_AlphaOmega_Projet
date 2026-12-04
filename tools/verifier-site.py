@@ -20,7 +20,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 RACINE = Path(__file__).resolve().parent.parent
-PAGES = ['index.html', 'styleguide.html']
+PAGES = ['index.html', 'styleguide.html', 'mentions-legales.html']
 LARGEURS = [320, 375, 768, 1280]
 ECHECS = []
 
