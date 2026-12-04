@@ -1,0 +1,206 @@
+/* =====================================================================
+   ACCESSIBILITÉ — bouton flottant + panneau + lecture à voix haute
+   Fichier autonome : à charger APRÈS css/style.css
+   Toutes les classes sont préfixées "a11y-" pour ne rien casser.
+   ===================================================================== */
+
+/* Texte réservé aux lecteurs d'écran (invisible à l'écran) */
+.a11y-sr {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  overflow: hidden !important;
+  clip: rect(0 0 0 0) !important;
+  white-space: nowrap !important;
+}
+
+/* Contour de focus visible sur les sections violettes */
+.final-cta :focus-visible,
+.planner-copy :focus-visible {
+  outline-color: var(--cream);
+}
+
+/* ---------- Bouton flottant (icône accessibilité) ---------- */
+.a11y-fab {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 95;
+  width: 60px;
+  height: 60px;
+  padding: 0;
+  border-radius: 50%;
+  border: 3px solid #fff;
+  background: #5219ad;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 6px 20px #271b3659;
+  transition: transform .18s;
+}
+.a11y-fab:hover { transform: scale(1.07); }
+.a11y-fab:focus-visible { outline: 3px solid #ffbf00; outline-offset: 3px; }
+.a11y-fab svg { width: 34px; height: 34px; }
+
+/* ---------- Panneau ---------- */
+.a11y-panel {
+  position: fixed;
+  right: 18px;
+  bottom: 90px;
+  z-index: 96;
+  width: min(360px, calc(100vw - 24px));
+  max-height: calc(100vh - 110px);
+  overflow: auto;
+  padding: 16px 18px 18px;
+  background: #fff;
+  color: #271b36;
+  border: 2px solid #5219ad;
+  border-radius: 10px;
+  box-shadow: 0 18px 50px #271b3655;
+  font: 15px/1.45 Arial, Helvetica, sans-serif;
+}
+.a11y-panel[hidden] { display: none !important; }
+.a11y-panel h2 {
+  margin: 0;
+  font-size: 22px;
+  line-height: 1.2;
+  letter-spacing: 0;
+  font-weight: 800;
+  color: #5219ad;
+}
+.a11y-panel h2:focus { outline: none; }
+.a11y-panel h3 {
+  margin: 0 0 6px;
+  font-size: 13px;
+  line-height: 1.3;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: #5219ad;
+}
+.a11y-panel p { margin: 0; }
+.a11y-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+.a11y-x {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: #5219ad;
+  font-size: 30px;
+  line-height: 1;
+  cursor: pointer;
+}
+.a11y-group { border-top: 1px solid #dcd4e5; padding: 13px 0; }
+.a11y-hint { font-size: 13px; color: #4f4759; }
+.a11y-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin: 10px 0;
+}
+.a11y-btn {
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 2px solid #5219ad;
+  border-radius: 6px;
+  background: #fff;
+  color: #5219ad;
+  font: 700 14px/1.2 Arial, Helvetica, sans-serif;
+  cursor: pointer;
+}
+.a11y-btn:hover { background: #f0f0ff; }
+.a11y-main { flex: 1 1 100%; background: #5219ad; color: #fff; }
+.a11y-main:hover { background: #35186d; }
+.a11y-btn:disabled { opacity: .45; cursor: not-allowed; }
+.a11y-switch {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  min-height: 40px;
+  font-size: 14px;
+  cursor: pointer;
+}
+.a11y-switch input { width: 20px; height: 20px; flex: none; accent-color: #5219ad; }
+.a11y-range { display: flex; gap: 10px; align-items: center; margin: 6px 0; font-size: 14px; }
+.a11y-range input { flex: 1; accent-color: #5219ad; }
+.a11y-status { min-height: 1em; font-size: 13px; font-weight: 700; color: #005e5e; }
+.a11y-reset { width: 100%; margin-top: 4px; }
+.a11y-panel :focus-visible { outline: 3px solid #005e5e; outline-offset: 2px; }
+
+/* Bloc en cours de lecture à voix haute */
+.a11y-reading {
+  outline: 4px solid #ffbf00 !important;
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+/* ---------- Réglages appliqués à la page (classes posées sur <html>) ---------- */
+/* Le site = tout ce qui est dans <body> sauf le widget lui-même */
+
+/* Contraste renforcé */
+html.a11y-contrast {
+  --purple: #2a0a63;
+  --teal: #003838;
+  --ink: #000;
+  --cream: #fff;
+  --blue: #fff;
+  --lilac: #fff;
+  --light: #fff;
+  --border: #000;
+}
+html.a11y-contrast body,
+html.a11y-contrast .program { background: #fff; color: #000; }
+html.a11y-contrast :is(.small, .muted, .modal-note, .section-head p, .session p, .faq p, .program-note) {
+  color: #000 !important;
+}
+html.a11y-contrast :is(.session, .question, .faq details, .chip, .ticket, .detail, .field select, .field input, .question-form textarea) {
+  border-color: #000 !important;
+}
+html.a11y-contrast .audience {
+  color: #2a0a63 !important;
+  background: #fff !important;
+  border: 2px solid #000 !important;
+}
+
+/* Espacement du texte (dyslexie) — valeurs WCAG 1.4.12 */
+html.a11y-spacing body > :not(.a11y-fab, .a11y-panel) :is(p, li, label, summary, small, strong, a, .small, .tag, .eyebrow, .detail span, .btn, .chip) {
+  letter-spacing: .12em !important;
+  word-spacing: .16em !important;
+  line-height: 1.6 !important;
+}
+html.a11y-spacing body > :not(.a11y-fab, .a11y-panel) :is(h1, h2, h3) {
+  letter-spacing: .02em !important;
+  line-height: 1.25 !important;
+}
+
+/* Souligner liens et boutons */
+html.a11y-links body > :not(.a11y-fab, .a11y-panel) :is(a, .btn, .chip, .bookmark) {
+  text-decoration: underline !important;
+  text-underline-offset: 3px;
+}
+
+/* Désactiver les animations */
+html.a11y-nomotion * {
+  transition: none !important;
+  animation: none !important;
+  scroll-behavior: auto !important;
+}
+html.a11y-nomotion :is(.btn, .audience):hover { transform: none !important; }
+
+/* ---------- Mobile / impression ---------- */
+@media (max-width: 760px) {
+  .a11y-fab { right: 12px; bottom: 12px; width: 54px; height: 54px; }
+  .a11y-panel { right: 12px; bottom: 76px; }
+}
+@media print {
+  .a11y-fab, .a11y-panel { display: none !important; }
+}
