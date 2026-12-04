@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Design system — Grand Forum de l’Éducation 2027</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#5219ad">
+  <script>(function () { try { var t = localStorage.getItem('gfe27-theme'); if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t); } catch (e) {} })();</script>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* Styles propres à cette page de référence uniquement */
+    .sg-head { padding-block: var(--space-7) var(--space-6); background: var(--surface-warm); color: var(--text-brand); }
+    .sg-head h1 { font-family: var(--font-display); font-size: clamp(2.5rem, 1rem + 6vw, 5rem); line-height: var(--lh-display); margin: var(--space-4) 0; }
+    .sg-section { padding-block: var(--space-7); border-bottom: 1px solid var(--border-rule); }
+    .sg-section > .wrap > h2 { font-size: var(--fs-500); margin-bottom: var(--space-2); }
+    .sg-lead { max-width: 44rem; margin-bottom: var(--space-5); color: var(--text-muted); }
+    .sg-grid { display: grid; gap: var(--space-3); grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr)); }
+    .swatch { border: 1px solid var(--border-card); background: var(--surface-raised); border-radius: var(--radius-s); overflow: hidden; }
+    .swatch-chip { height: 72px; }
+    .swatch-body { padding: var(--space-3); }
+    .swatch code, .sg code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .95rem; }
+    .scale-row { display: grid; grid-template-columns: minmax(0, 9rem) minmax(0, 1fr); gap: var(--space-4); align-items: baseline; padding-block: var(--space-3); border-top: 1px solid var(--border-card); }
+    .scale-row > * { min-width: 0; overflow-wrap: anywhere; }
+    .space-bar { height: 16px; background: var(--action); border-radius: 2px; }
+    .demo-row { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; margin-bottom: var(--space-4); }
+    .demo-dark { padding: var(--space-5); background: var(--surface-brand); color: var(--text-on-brand); border-radius: var(--radius-s); }
+    .sg-table { width: 100%; border-collapse: collapse; }
+    .sg-table th, .sg-table td { padding: var(--space-2) var(--space-3); border-top: 1px solid var(--border-card); text-align: left; vertical-align: top; }
+    .sg-scroll { overflow-x: auto; }
+    .grid-demo { display: grid; gap: var(--grid-gap); grid-template-columns: repeat(4, 1fr); }
+    .grid-demo span { height: 48px; background: var(--surface-lilac); border: 1px dashed var(--border-field); }
+    @media (min-width: 768px) { .grid-demo { grid-template-columns: repeat(8, 1fr); } }
+    @media (min-width: 1024px) { .grid-demo { grid-template-columns: repeat(12, 1fr); } }
+    .is-focus { outline: var(--focus-width) solid var(--focus); outline-offset: var(--focus-offset); box-shadow: 0 0 0 3px var(--focus-halo); }
+    .is-hover { background: var(--action-hover); transform: translateY(-2px); }
+    .sg-head-row { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; margin-top: var(--space-4); }
+    .role-chip { display: inline-block; width: 18px; height: 18px; vertical-align: -4px; margin-right: 6px; border: 1px solid var(--border-field); border-radius: 3px; }
+  </style>
+</head>
+<body class="sg">
+<a class="skip" href="#main">Aller au contenu principal</a>
+<header class="sg-head">
+  <div class="wrap">
+    <span class="eyebrow">Grand Forum de l’Éducation 2027 · V10</span>
+    <h1>Design system</h1>
+    <p>Référence vivante des tokens et composants du site. Mobile-first, conçu pour 320 px puis enrichi à 480, 768, 1024 et 1200 px. Tous les composants ci-dessous utilisent les vraies feuilles <code>tokens.css</code> et <code>style.css</code>.</p>
+    <div class="sg-head-row">
+      <a class="btn secondary" href="index.html">Retour au site</a>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false" aria-label="Thème sombre">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg>
+      </button>
+      <span class="small">Basculez pour voir chaque composant en thème sombre.</span>
+    </div>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+
+<section class="sg-section" aria-labelledby="c-title">
+  <div class="wrap">
+    <h2 id="c-title">1. Couleurs : primitives de la charte</h2>
+    <p class="sg-lead">Palette du Brandbook AlphaOmega, conservée de la V9. Chaque couleur de texte est indiquée avec son contraste sur blanc. Seuils WCAG 2.2 AA : 4,5:1 pour le texte, 3:1 pour les grands textes et les bordures de composants.</p>
+    <div class="sg-grid" id="swatches"></div>
+  </div>
+</section>
+
+<section class="sg-section" aria-labelledby="t-title">
+  <div class="wrap">
+    <h2 id="t-title">2. Typographie</h2>
+    <p class="sg-lead">Polices système (aucune requête réseau). Titre d’accroche en police condensée. Échelle fluide avec <code>clamp()</code> ; plancher de 16 px pour tout texte, y compris les mentions et libellés.</p>
+    <div class="scale-row"><code>--fs-700</code><span style="font-family:var(--font-display);font-size:var(--fs-700);font-weight:900;line-height:var(--lh-display);color:var(--text-brand)">On a tous</span></div>
+    <div class="scale-row"><code>--fs-600 · h2</code><h3 style="font-size:var(--fs-600);font-weight:800">Venez avec vos questions.</h3></div>
+    <div class="scale-row"><code>--fs-500</code><span style="font-size:var(--fs-500);font-weight:800">Est-ce qu’il y a un avenir pour les jeunes ?</span></div>
+    <div class="scale-row"><code>--fs-400 · h3</code><span style="font-size:var(--fs-400);font-weight:700">Qu’est-ce qui vous intéresse ?</span></div>
+    <div class="scale-row"><code>--fs-300 · chapô</code><span style="font-size:var(--fs-300)">Une journée gratuite pour écouter, comprendre et agir ensemble.</span></div>
+    <div class="scale-row"><code>--fs-200</code><span style="font-size:var(--fs-200)">Texte courant confortable, interlignage 1,55 à 1,6.</span></div>
+    <div class="scale-row"><code>--fs-100 · minimum</code><span>Mentions, libellés, étiquettes : jamais sous 16 px.</span></div>
+  </div>
+</section>
+
+<section class="sg-section" aria-labelledby="s-title">
+  <div class="wrap">
+    <h2 id="s-title">3. Espacements et grille</h2>
+    <p class="sg-lead">Base 4 px. Les sections respirent avec <code>--section-pad</code> (48 → 90 px). Grille de 4 colonnes sur mobile, 8 sur tablette, 12 sur desktop ; conteneur maximal 1260 px ; gouttière fluide 16 → 48 px.</p>
+    <div id="spaces"></div>
+    <h3 class="u-mt-12 u-mb-12">Grille (redimensionnez la fenêtre)</h3>
+    <div class="grid-demo" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    <h3 class="u-mt-12 u-mb-12">Points de rupture</h3>
+    <div class="sg-scroll" role="region" aria-label="Tableau des points de rupture" tabindex="0">
+    <table class="sg-table">
+      <thead><tr><th scope="col">Largeur</th><th scope="col">Changements</th></tr></thead>
+      <tbody>
+        <tr><td>Base (320 px)</td><td>Une colonne, boutons pleine largeur, menu repliable</td></tr>
+        <tr><td>≥ 480 px</td><td>Cartes publics sur 2 colonnes, boutons côte à côte</td></tr>
+        <tr><td>≥ 768 px</td><td>Sections en 2 colonnes, programme sur 2 colonnes, nom du forum dans l’en-tête</td></tr>
+        <tr><td>≥ 1024 px</td><td>Publics et programme sur 3 colonnes, titres de section alignés</td></tr>
+        <tr><td>≥ 1200 px</td><td>Navigation principale visible, menu masqué</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+</section>
+
+<section class="sg-section" aria-labelledby="b-title">
+  <div class="wrap">
+    <h2 id="b-title">4. Boutons et puces</h2>
+    <p class="sg-lead">Cible minimale 44 × 44 px. Survol : fond plus foncé et léger soulèvement (supprimé si l’utilisateur réduit les animations). Focus : anneau sarcelle de 3 px doublé de blanc, crème sur fond violet.</p>
+    <div class="demo-row">
+      <button class="btn" type="button">Primaire</button>
+      <button class="btn is-hover" type="button">Survol</button>
+      <button class="btn is-focus" type="button">Focus clavier</button>
+      <button class="btn" type="button" disabled style="background:var(--surface-disabled);color:var(--text-disabled)">Désactivé</button>
+    </div>
+    <div class="demo-row">
+      <button class="btn secondary" type="button">Secondaire</button>
+      <button class="btn secondary is-focus" type="button">Secondaire focus</button>
+      <a class="btn secondary" href="#b-title">Lien bouton <span aria-hidden="true">↓</span></a>
+    </div>
+    <div class="demo-dark demo-row">
+      <button class="btn light" type="button">Clair sur violet</button>
+      <button class="btn light" type="button" style="outline:3px solid var(--focus-on-brand);outline-offset:3px;box-shadow:0 0 0 3px var(--focus-halo-on-brand)">Focus sur violet</button>
+    </div>
+    <div class="demo-row" role="group" aria-label="Exemple de filtres">
+      <button class="chip" type="button" aria-pressed="true">Tous</button>
+      <button class="chip" type="button" aria-pressed="false">IA</button>
+      <button class="chip" type="button" aria-pressed="false">Orientation</button>
+      <button class="vote" type="button" aria-pressed="false" aria-label="Voter (exemple)"><span aria-hidden="true">↑</span><strong>96</strong></button>
+      <button class="vote" type="button" aria-pressed="true" aria-label="Vote enregistré (exemple)"><span aria-hidden="true">↑</span><strong>97</strong></button>
+    </div>
+  </div>
+</section>
+
+<section class="sg-section" aria-labelledby="f-title">
+  <div class="wrap">
+    <h2 id="f-title">5. Formulaires</h2>
+    <p class="sg-lead">Libellé visible au-dessus de chaque champ, aide liée par <code>aria-describedby</code>, erreur annoncée et signalée par la couleur, une bordure épaisse et un texte. Champs à 16 px minimum pour éviter le zoom automatique sur iOS.</p>
+    <div class="practical-grid">
+      <div>
+        <div class="field">
+          <label class="field-label" for="sg1">Champ standard</label>
+          <input id="sg1" placeholder="Camille" aria-describedby="sg1h">
+          <p class="small" id="sg1h">Texte d’aide.</p>
+        </div>
+        <div class="field">
+          <label class="field-label" for="sg2">Champ en erreur</label>
+          <input id="sg2" aria-invalid="true" value="2012-05-01" aria-describedby="sg2e">
+          <p class="field-error" id="sg2e">Vous devez avoir au moins 18 ans pour poursuivre avec ce profil.</p>
+        </div>
+        <fieldset class="age-gated" disabled>
+          <div class="field">
+            <label class="field-label" for="sg3">Champ désactivé</label>
+            <input id="sg3" value="Verrouillé">
+          </div>
+        </fieldset>
+      </div>
+      <div>
+        <div class="field">
+          <span class="field-label" id="sgtopics">Pastilles à choix multiples</span>
+          <div class="choice-list" role="group" aria-labelledby="sgtopics">
+            <label><input type="checkbox" checked><span>IA</span></label>
+            <label><input type="checkbox"><span>Orientation</span></label>
+            <label><input type="checkbox"><span>Santé mentale</span></label>
+          </div>
+        </div>
+        <fieldset class="email-preferences">
+          <legend>Groupe de cases</legend>
+          <label class="inline-check"><input type="checkbox"> J’accepte de recevoir trois rappels (facultatif, décoché par défaut).</label>
+        </fieldset>
+        <p class="party-summary">3 places · 1 parent et 2 enfants</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sg-section" aria-labelledby="k-title">
+  <div class="wrap">
+    <h2 id="k-title">6. Cartes et contenus</h2>
+    <p class="sg-lead">Cartes publics : une couleur par profil, toujours avec un contraste supérieur à 7:1. Cartes de session : étiquette thème · format, horaire, titre, description, action.</p>
+    <div class="audiences" style="margin-top:0">
+      <button class="audience" type="button"><span class="num">01 / Je suis</span><span class="audience-title">Parent</span><span class="audience-desc">Crème · violet</span></button>
+      <button class="audience" type="button"><span class="num">02 / Je suis</span><span class="audience-title">Étudiant</span><span class="audience-desc">Bleu · sarcelle</span></button>
+      <button class="audience" type="button"><span class="num">03 / Je suis</span><span class="audience-title">Enseignant</span><span class="audience-desc">Lilas · violet profond</span></button>
+    </div>
+    <div class="program-grid u-mt-12">
+      <article class="session"><div class="session-top"><span class="tag">IA · Table ronde</span><span class="time">09:30</span></div><h3>Titre de session</h3><p>Description courte de la session.</p><button class="bookmark" type="button" aria-pressed="false">＋ Ajouter à mon parcours</button></article>
+      <article class="question"><div><span class="tag">Orientation</span><p>Question de la communauté ?</p></div><button class="vote" type="button" aria-label="Voter (exemple)"><span aria-hidden="true">↑</span><strong>96</strong></button></article>
+    </div>
+    <div class="faq u-mt-12">
+      <details open><summary>Accordéon ouvert</summary><p>Réponse de la FAQ. Le marqueur natif de <code>&lt;details&gt;</code> est conservé.</p></details>
+      <details><summary>Accordéon fermé</summary><p>Contenu.</p></details>
+    </div>
+    <div class="pause-note">Encadré d’information.</div>
+  </div>
+</section>
+
+<section class="sg-section" aria-labelledby="r-title">
+  <div class="wrap">
+    <h2 id="r-title">7. Règles d’accessibilité et de performance</h2>
+    <div class="sg-scroll" role="region" aria-label="Tableau des règles d’accessibilité et de performance" tabindex="0">
+    <table class="sg-table">
+      <thead><tr><th scope="col">Règle</th><th scope="col">Application</th></tr></thead>
+      <tbody>
+        <tr><td>Contrastes</td><td>Texte ≥ 4,5:1, grands textes et bordures de composants ≥ 3:1. Le filet <code>--border</code> (2,3:1) reste décoratif.</td></tr>
+        <tr><td>Focus</td><td>Toujours visible, jamais supprimé ; double anneau adapté au fond.</td></tr>
+        <tr><td>Cibles tactiles</td><td>44 × 44 px minimum.</td></tr>
+        <tr><td>Texte</td><td>16 px minimum, interlignage ≥ 1,5, pas de texte en image.</td></tr>
+        <tr><td>Images</td><td>AVIF puis WebP puis JPEG via <code>&lt;picture&gt;</code>, <code>srcset</code>, dimensions déclarées, <code>loading="lazy"</code> sauf l’image principale (<code>fetchpriority="high"</code>).</td></tr>
+        <tr><td>Animations</td><td>Transitions ≤ 200 ms sur couleur et position ; supprimées avec <code>prefers-reduced-motion</code> ou le module d’accessibilité.</td></tr>
+        <tr><td>Polices</td><td>Système par défaut. Toute police de marque : WOFF2 auto-hébergé, sous-ensemble latin, <code>font-display: swap</code>, deux graisses maximum.</td></tr>
+        <tr><td>Thème sombre</td><td>Préférence système par défaut, bouton à état (<code>aria-pressed</code>) dans l’en-tête, choix mémorisé. Mêmes seuils de contraste que le thème clair ; le contraste renforcé impose le clair.</td></tr>
+        <tr><td>Budget de page</td><td>Moins de 200 Ko transférés pour la page d’accueil, LCP &lt; 2,5 s en 4G.</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+</section>
+<section class="sg-section" aria-labelledby="d-title">
+  <div class="wrap">
+    <h2 id="d-title">8. Rôles de couleur et thème sombre</h2>
+    <p class="sg-lead">Les composants n’utilisent que des rôles. Le thème sombre redéfinit les rôles, jamais les composants. Il s’applique selon la préférence du système ou le bouton de l’en-tête (choix mémorisé). Le mode « contraste renforcé » du module d’accessibilité impose toujours le thème clair.</p>
+    <div class="sg-scroll" role="region" aria-label="Tableau des rôles de couleur" tabindex="0">
+    <table class="sg-table">
+      <thead><tr><th scope="col">Rôle</th><th scope="col">Clair</th><th scope="col">Sombre</th><th scope="col">Usage</th></tr></thead>
+      <tbody id="roles"></tbody>
+    </table>
+    </div>
+  </div>
+</section>
+</main>
+<script src="js/theme.js" defer></script>
+<script>
+(() => {
+  const L = h => { const c = [1,3,5].map(i => parseInt(h.slice(i, i + 2), 16) / 255).map(v => v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4); return .2126 * c[0] + .7152 * c[1] + .0722 * c[2]; };
+  const cr = (a, b) => { const x = L(a), y = L(b); return ((Math.max(x, y) + .05) / (Math.min(x, y) + .05)).toFixed(1).replace('.', ','); };
+  const sw = [
+    ['--purple', '#5219ad', 'Violet AlphaOmega : actions, titres'], ['--purple-deep', '#35186d', 'Texte courant, survol'],
+    ['--night', '#271b36', 'Texte très foncé'], ['--teal', '#005e5e', 'Focus, accent « duo »'],
+    ['--bordeaux', '#991859', 'Erreurs, carte journaliste'], ['--plum', '#620f54', 'Carte association'],
+    ['--grey-700', '#424237', 'Texte secondaire'], ['--line-strong', '#75648c', 'Bordures de champs'],
+    ['--cream', '#fff5de', 'Fond chaleureux'], ['--blue', '#ebf6ff', 'Fond frais'], ['--lilac', '#f0f0ff', 'Fond lilas'],
+    ['--glacier', '#e7fafe', 'Fond glacier'], ['--sand', '#f7f7e6', 'Fond sable'], ['--light', '#f3f5f5', 'Fond programme'],
+    ['--border', '#b4a7c7', 'Filet décoratif']
+  ];
+  document.getElementById('swatches').innerHTML = sw.map(([n, h, u]) => `<div class="swatch"><div class="swatch-chip" style="background:${h}"></div><div class="swatch-body"><strong>${u}</strong><br><code>${n}</code> · <code>${h}</code><br><span class="small">${cr(h, '#ffffff')}:1 sur blanc · ${cr(h, '#fff5de')}:1 sur crème</span></div></div>`).join('');
+  const sp = [['--space-1', 4], ['--space-2', 8], ['--space-3', 12], ['--space-4', 16], ['--space-5', 24], ['--space-6', 32], ['--space-7', 48], ['--space-8', 64], ['--space-9', 96]];
+  const roles = [
+    ['--surface-page', '#ffffff', '#15111c', 'Fond de page'], ['--surface-warm', '#fff5de', '#211a2b', 'Accueil, en-tête, mur, pied de page'],
+    ['--surface-raised', '#ffffff', '#241e2f', 'Cartes, panneau, modale'], ['--surface-brand', '#5219ad', '#33157a', 'Bandeau, parcours, appel final'],
+    ['--text', '#35186d', '#efe9f7', 'Texte courant'], ['--text-muted', '#424237', '#c5bdd1', 'Texte secondaire'],
+    ['--text-brand', '#5219ad', '#c7b0ff', 'Titres, liens, libellés de marque'], ['--action', '#5219ad', '#c7b0ff', 'Fond des boutons et états actifs'],
+    ['--on-action', '#ffffff', '#1b0f38', 'Texte sur bouton'], ['--border-field', '#75648c', '#9a8cb3', 'Bordures de champs'],
+    ['--focus', '#005e5e', '#7fd8d1', 'Anneau de focus'], ['--text-danger', '#991859', '#ff9cc2', 'Erreurs']
+  ];
+  document.getElementById('roles').innerHTML = roles.map(([n, l, d, u]) => `<tr><td><code>${n}</code></td><td><span class="role-chip" style="background:${l}"></span><code>${l}</code></td><td><span class="role-chip" style="background:${d}"></span><code>${d}</code></td><td>${u}</td></tr>`).join('');
+  document.getElementById('spaces').innerHTML = sp.map(([n, v]) => `<div class="scale-row"><code>${n} · ${v} px</code><div class="space-bar" style="width:${v * 3}px;max-width:100%"></div></div>`).join('');
+})();
+</script>
+</body>
+</html>
