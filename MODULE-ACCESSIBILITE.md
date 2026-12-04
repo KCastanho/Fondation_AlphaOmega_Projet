@@ -6,6 +6,7 @@ Ce module ajoute un bouton flottant ♿ en bas à droite du site. Il ouvre un pa
 - **Cliquer pour écouter** : un clic sur n’importe quel texte le lit.
 - **contraste renforcé**, **espacement du texte** (dyslexie, WCAG 1.4.12), **soulignement des liens et des boutons**, **désactivation des animations**.
 - Les réglages sont mémorisés dans le navigateur du visiteur (`localStorage`, clé `gfe27-a11y`).
+- **Clavier** : dans le panneau, Entrée coche ou décoche les cases (comme Espace) ; Tab et Maj+Tab bouclent dans le panneau tant qu’il est ouvert ; Échap le ferme et rend le focus au bouton flottant (correctif de décembre 2026 dans `js/accessibilite.js`).
 
 La lecture utilise la synthèse vocale intégrée au navigateur (Web Speech API). Elle est gratuite et ne demande ni serveur, ni clé API, ni bibliothèque externe. Elle fonctionne avec Chrome, Edge, Safari et Firefox. Si un navigateur ne la prend pas en charge, le panneau l’indique.
 

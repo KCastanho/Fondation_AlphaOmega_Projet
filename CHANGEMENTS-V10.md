@@ -64,3 +64,14 @@ Les pages légales étaient hors périmètre du brief V10. Cette page a été aj
 - `css/style.css` : styles de la page de contenu (rôles et tokens uniquement, liens isolés à 44 px). `css/tokens.css` : `--font-mono`.
 - `tools/verifier-site.py` : la page est incluse dans les contrôles.
 
+## Après le lot A : bouton Favoris Google et clavier du panneau d’accessibilité
+
+- `index.html` (section Édition 2026) : bouton « Ajouter la fondation à mes favoris Google ». Il ouvre `https://www.google.com/preferences/favorites?q=alphaomegafondation.com`, où le lecteur coche la fondation pour voir ses actualités en priorité dans « À la une » et Discover (compte Google nécessaire). Le modèle est celui du Journal du Geek. L’icône est une étoile du site, pas le logo de Google.
+- `css/style.css` : composant `.google-favorite` (rôles et tokens uniquement).
+- `mentions-legales.html` : le choix fait sur la page Google est enregistré par Google, pas par le site.
+- `js/accessibilite.js` (**exception à la règle du brief** qui interdisait de modifier le module, à la demande de l’équipe) :
+  - Entrée coche et décoche les cases du panneau. Avant, seule Espace fonctionnait.
+  - Tab et Maj+Tab bouclent dans le panneau ouvert. Avant, Tab sortait du panneau après « Réinitialiser les réglages ».
+  - `css/accessibilite.css` n’a pas été modifié.
+- `tools/verifier-site.py` : contrôle du lien Favoris et du panneau au clavier.
+

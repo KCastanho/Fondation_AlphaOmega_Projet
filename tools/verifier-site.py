@@ -252,6 +252,11 @@ def parcours(b, base):
     page.click('#questionForm button[type=submit]')
     verifier('Question reçue' in (page.text_content('#questionFeedback') or ''), 'question proposée')
 
+    # Bouton Favoris Google
+    fav = page.locator('.google-favorite a')
+    verifier(fav.count() == 1 and fav.get_attribute('href') == 'https://www.google.com/preferences/favorites?q=alphaomegafondation.com'
+             and fav.get_attribute('target') == '_blank', 'bouton Favoris Google : lien vers les préférences de sources')
+
     # Questionnaire de satisfaction
     page.click('#openFeedback')
     page.click('#testFeedback')
@@ -291,6 +296,32 @@ def module_accessibilite(b, base):
                      f'{nom} : désactivé, thème précédent restauré et bouton visible')
             for e in erreurs: echec(f'{nom} : {e}')
             ctx.close()
+
+
+def clavier_panneau(b, base):
+    print('\n== Module d’accessibilité au clavier (Tab puis Entrée)')
+    ctx = b.new_context(viewport={'width': 1280, 'height': 900})
+    page = ctx.new_page()
+    page.goto(base + 'index.html', wait_until='networkidle')
+    page.focus('#a11yToggle')
+    page.keyboard.press('Enter')
+    verifier(page.evaluate("!document.getElementById('a11yPanel').hidden"), 'Entrée sur le bouton flottant : panneau ouvert')
+    for case, classe in [('#a11yContrast', 'a11y-contrast'), ('#a11ySpacing', 'a11y-spacing'), ('#a11yLinks', 'a11y-links'), ('#a11yMotion', 'a11y-nomotion')]:
+        page.focus(case)
+        page.keyboard.press('Enter')
+        actif = page.evaluate(f"document.documentElement.classList.contains('{classe}')")
+        page.keyboard.press('Space')
+        inactif = not page.evaluate(f"document.documentElement.classList.contains('{classe}')")
+        verifier(actif and inactif, f'{case} : Entrée coche, Espace décoche')
+    page.focus('#a11yReset')
+    page.keyboard.press('Tab')
+    verifier(page.evaluate("document.activeElement.id") == 'a11yClose', 'Tab après le dernier réglage : retour au début du panneau')
+    page.keyboard.press('Shift+Tab')
+    verifier(page.evaluate("document.activeElement.id") == 'a11yReset', 'Maj+Tab sur le premier élément : dernier réglage')
+    page.keyboard.press('Escape')
+    verifier(page.evaluate("document.getElementById('a11yPanel').hidden") and page.evaluate("document.activeElement.id") == 'a11yToggle',
+             'Échap : panneau fermé, focus rendu au bouton flottant')
+    ctx.close()
 
 
 def theme_sombre(b, base):
@@ -334,6 +365,7 @@ def main():
         controles_statiques(b, base)
         parcours(b, base)
         module_accessibilite(b, base)
+        clavier_panneau(b, base)
         theme_sombre(b, base)
         b.close()
     httpd.shutdown()
