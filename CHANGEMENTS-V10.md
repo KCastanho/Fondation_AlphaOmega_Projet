@@ -12,8 +12,8 @@ Modifications appliquées au prototype du Grand Forum de l’Éducation 2027 d�
 | `assets/images/*-{largeur}.{avif,webp,jpg}` | Deux largeurs par photo et par format. | A4 |
 | `assets/images/logo-alphaomega-300.png` | Logo réduit et quantifié (4 Ko au lieu de 14 Ko). | A4 |
 | `assets/images/favicon.svg` | Favicon « GF ». | A4 |
-| `assets/images/originaux/` | Photographies et logo d’origine. | A4 |
-| `tools/optimiser-images.py` | Génération des images (Pillow). | A4 |
+| `assets/images/originaux/` | Photographies et logo d’origine (l’ancien `logo-alphaomega.png` de la racine des images est supprimé : il n’est plus utilisé). | A4 |
+| `tools/optimiser-images.py` | Génération des images (Pillow). Contrairement à l’annexe E, le logo est rangé dans `originaux/` et lu depuis ce dossier, pour que le script reste rejouable. | A4 |
 | `tools/verifier-site.py` | Vérifications automatiques du § 6 (Playwright). | § 6 |
 
 ## `css/style.css` (réécrit)
@@ -25,6 +25,7 @@ Modifications appliquées au prototype du Grand Forum de l’Éducation 2027 d�
 - Bouton de thème et adaptation sous 380 px. (D)
 - Bloc « zoom natif » et correctifs du panneau d’accessibilité conservés depuis la version précédente. Les règles `a11y-zoomed` de la référence ont été retirées, car le module n’a plus de réglage de taille du texte.
 - Correctif : dans le bloc « zoom natif », la règle `.wrap > * { min-width: 0 }` réduisait le bouton menu à 31 px de large. Elle est passée en `:where()` et le bouton fait de nouveau 44 px.
+- Liens « Site officiel de la Fondation AlphaOmega » et « Revoir l’édition 2026 » : hauteur minimale de 44 px (25 px auparavant).
 
 ## `index.html`
 

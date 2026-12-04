@@ -41,7 +41,9 @@ for nom, largeurs in PLAN.items():
 
 logo = DOSSIER / 'logo-alphaomega.png'
 if logo.exists():
-    shutil.copy(logo, ORIG / logo.name)
+    shutil.move(logo, ORIG / logo.name)
+logo = ORIG / 'logo-alphaomega.png'
+if logo.exists():
     im = Image.open(logo).convert('RGBA')
     r = im.resize((300, round(im.height * 300 / im.width)), Image.LANCZOS)
     r.quantize(colors=64, method=Image.FASTOCTREE).save(DOSSIER / 'logo-alphaomega-300.png', optimize=True)
