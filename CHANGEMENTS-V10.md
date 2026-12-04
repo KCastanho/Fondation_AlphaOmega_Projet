@@ -1,0 +1,54 @@
+# Changements V10 — lot A et thème sombre
+
+Modifications appliquées au prototype du Grand Forum de l’Éducation 2027 d’après le brief V10, classées par fichier. Les numéros (A1 à A18, D) renvoient aux items du brief.
+
+## Nouveaux fichiers
+
+| Fichier | Contenu | Items |
+| --- | --- | --- |
+| `css/tokens.css` | Design tokens sur trois niveaux : primitives de la charte (noms historiques conservés pour le module d’accessibilité), rôles de couleur, thème sombre. Typographie fluide `--fs-100` à `--fs-700` (plancher 16 px), espacements en base 4, grille, rayons, ombres, durées, `--target-min: 44px`, couches. | A1, D |
+| `js/theme.js` | Thème clair / sombre. Il suit par défaut la préférence du système. Le bouton force clair ou sombre et le choix est mémorisé (`localStorage`, clé `gfe27-theme`). Le bouton est masqué en contraste renforcé. | D |
+| `styleguide.html` | Guide de style vivant : couleurs avec contrastes calculés, typographie, espacements et grille, boutons, formulaires, cartes, FAQ, règles d’accessibilité et de performance, rôles clair / sombre. Page en `noindex`. | A3 |
+| `assets/images/*-{largeur}.{avif,webp,jpg}` | Deux largeurs par photo et par format. | A4 |
+| `assets/images/logo-alphaomega-300.png` | Logo réduit et quantifié (4 Ko au lieu de 14 Ko). | A4 |
+| `assets/images/favicon.svg` | Favicon « GF ». | A4 |
+| `assets/images/originaux/` | Photographies et logo d’origine. | A4 |
+| `tools/optimiser-images.py` | Génération des images (Pillow). | A4 |
+| `tools/verifier-site.py` | Vérifications automatiques du § 6 (Playwright). | § 6 |
+
+## `css/style.css` (réécrit)
+
+- Feuille d’origine de 1 488 lignes, avec surcharges successives et 39 lignes en `!important`, remplacée par une feuille de 516 lignes en 9 sections. Elle n’utilise que les tokens et les rôles de couleur. Il reste 3 lignes avec `!important` (`[hidden]`, mouvement réduit, impression) et une seule couleur en dur (`#fff`, contraste renforcé). (A2)
+- Cartes de profil : 1, 2 puis 3 colonnes, couleur propre à chaque carte, seule la bordure change au survol. (A7)
+- Pastilles cochées avec « ✓ », bordures de champs à 5,3:1, lien du logo de 44 px de haut minimum. (A17)
+- Styles d’impression. (A18)
+- Bouton de thème et adaptation sous 380 px. (D)
+- Bloc « zoom natif » et correctifs du panneau d’accessibilité conservés depuis la version précédente. Les règles `a11y-zoomed` de la référence ont été retirées, car le module n’a plus de réglage de taille du texte.
+- Correctif : dans le bloc « zoom natif », la règle `.wrap > * { min-width: 0 }` réduisait le bouton menu à 31 px de large. Elle est passée en `:where()` et le bouton fait de nouveau 44 px.
+
+## `index.html`
+
+- `<head>` : titre et description, Open Graph, Twitter, favicon, données structurées `Event`, `color-scheme`, script de thème sans flash, `tokens.css` chargé avant `style.css`. (A5, D)
+- En-tête : entrée « Édition 2026 », bouton de thème, logo 300 × 86. (A6, D)
+- Hero : images en `<picture>` (AVIF, WebP, JPEG), image principale en `fetchpriority="high"`. Bandeau : « Maison de la Radio, Paris 16ᵉ ». (A4, A12)
+- Publics : titre « Venez avec vos questions. », 6 cartes (ajout d’Enseignant, « Association ou structure » avec `data-profile="Groupe"` conservé). (A7, A8)
+- Programme : `<noscript>`. (A15)
+- Mon parcours et inscription : profil Enseignant, option « Association ou structure (groupe) », aide liée à l’e-mail, champ facultatif « Structure ou organisation ». (A9, A10)
+- Édition 2026 : 341 participants, 158 organisations, 48 interventions, 17 tables rondes. (A11)
+- Infos pratiques : lieu complet, accès, horaires, arrivée, tarif. FAQ : trois questions ajoutées. (A12, A13)
+- Pied de page : mention d’accessibilité, plan du site, logo en `lazy`. (A14)
+- Typographie : espaces insécables avant « ? ! : » dans le texte visible, « … », « 2ᵉ édition ». (A16)
+
+## `js/script.js`
+
+- `profileTopics` : sujets ajoutés pour Enseignant et Autre (le clic sur la carte Enseignant ne plante plus). (A9)
+- Chaînes affichées : espaces insécables. Les 14 remplacements prévus ont été faits, ainsi que les « : » des messages et du billet et le texte de partage. (A16)
+- Boutons générés du parcours : classe `u-mt-12` au lieu de styles en ligne. (A18)
+
+## `README.md`
+
+Arborescence mise à jour, thème sombre, outils de développement.
+
+## Fichiers non modifiés
+
+`css/accessibilite.css` et `js/accessibilite.js`.

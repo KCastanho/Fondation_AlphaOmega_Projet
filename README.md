@@ -2,6 +2,8 @@
 
 Site statique, sans dépendance, reprenant la V8 avec une mise en page mobile-first et le module d’accessibilité fourni. Les technologies et ressources sont séparées.
 
+La refonte V10 (lot A et thème sombre) ajoute des design tokens, une feuille de styles réécrite, des images optimisées, un thème sombre et un guide de style vivant. Le détail des modifications est dans `CHANGEMENTS-V10.md`.
+
 ## Démarrage
 
 1. Décompresser l’archive en conservant l’arborescence.
@@ -21,16 +23,24 @@ Puis ouvrir `http://localhost:8000`. Aucun `npm install` n’est nécessaire. Ar
 ```text
 grand-forum-education-2027-mobile-first/
 ├── index.html             # Structure et contenu
+├── styleguide.html        # Guide de style vivant (tokens, composants, rôles clair / sombre), noindex
 ├── css/
-│   ├── style.css          # Styles mobile-first, focus, intégration
-│   └── accessibilite.css  # Module adapté (zoom natif)
+│   ├── tokens.css         # Design tokens : primitives, rôles de couleur, thème sombre, typo, espacements
+│   ├── style.css          # Styles mobile-first (n'utilise que les tokens)
+│   └── accessibilite.css  # Module d'accessibilité (inchangé)
 ├── js/
+│   ├── theme.js           # Thème clair / sombre (préférence système, choix mémorisé)
 │   ├── script.js          # Interactions, validation, téléchargements
-│   └── accessibilite.js   # Module adapté (zoom natif)
+│   └── accessibilite.js   # Module d'accessibilité (inchangé)
 ├── assets/
-│   └── images/            # Logo et photographies provenant du Brandbook fourni
+│   └── images/            # AVIF, WebP et JPEG en deux largeurs, logo 300 px, favicon.svg
+│       └── originaux/     # Photographies et logo d'origine (Brandbook)
+├── tools/
+│   ├── optimiser-images.py  # Génère les variantes d'images (Pillow ≥ 11.3), à lancer une fois
+│   └── verifier-site.py     # Vérifications automatiques (Playwright)
 ├── MODULE-ACCESSIBILITE.md
 ├── MODIFICATIONS-HTML.diff
+├── CHANGEMENTS-V10.md
 └── README.md
 ```
 
@@ -44,6 +54,7 @@ grand-forum-education-2027-mobile-first/
 - Mur des Questions : votes locaux, proposition de question simulée.
 - Feedback : questionnaire de démonstration, accessible en mode test avant le 14 octobre 2027.
 - Navigation au clavier, focus visible, menu mobile et formulaires responsives.
+- Thème sombre : suit la préférence du système ; le bouton de l’en-tête force clair ou sombre (choix mémorisé, clé `gfe27-theme`). Le contraste renforcé du module impose le thème clair.
 
 ## Limites de la démonstration
 
@@ -66,3 +77,19 @@ Tests Chromium : affichage 320, 375, 390, 480, 768, 1024, 1200 et 1440 px sans d
 La balise viewport autorise le zoom natif sans maximum imposé. Le CSS n’applique plus de zoom interne. Les panneaux, formulaires, titres et menus se réorganisent selon la largeur et la hauteur disponibles.
 
 Tests Chromium sur les fenêtres 1440×900, 1152×720, 960×600, 720×450, 640×400, 512×384 et 320×480 : aucun débordement horizontal, y compris avec contraste renforcé et espacement du texte activés. À 720×450 (surface CSS équivalente à une fenêtre 1440×900 à 200 %), le menu, le panneau et la réservation parent avec deux enfants et consentement ont été testés sans erreur JavaScript. Le zoom natif du navigateur n’a pas pu être piloté directement en raison du blocage des navigations locales dans l’environnement de test ; vérifier aussi à 200 % dans Brave. Les tests chargent les fichiers sources séparés en mémoire.
+
+## Outils de développement (`tools/`)
+
+Ces scripts ne sont pas des dépendances du site ; ils s’exécutent depuis la racine du dossier.
+
+```bash
+# Images (une seule fois ; Pillow ≥ 11.3 pour l’AVIF)
+python3 -m pip install "pillow>=11.3"
+python3 tools/optimiser-images.py
+
+# Vérifications automatiques
+python3 -m pip install playwright && python3 -m playwright install chromium
+python3 tools/verifier-site.py
+```
+
+`verifier-site.py` contrôle `index.html` et `styleguide.html` en thème clair et sombre à 320, 375, 768 et 1 280 px. Il vérifie l’absence de débordement horizontal et d’erreur de console, les contrastes (4,5:1, ou 3:1 pour les grands textes), les cibles de 24 px minimum, la hiérarchie des titres, les libellés et les identifiants. Il joue ensuite les parcours principaux (menu, cartes de profil, groupe de 6, contrôle de majorité, filtres, favoris, vote, question, avis), le contraste renforcé avec un zoom équivalent à 200 % et les scénarios du thème sombre. Il se termine avec le code 0 si tout passe.

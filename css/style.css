@@ -488,7 +488,8 @@ body .a11y-panel .a11y-hint { font-size: var(--fs-100); }
 /* Zoom natif du navigateur (le module n'a plus de réglage de taille du texte depuis la V10) :
    le contenu se réorganise sans zoom CSS, jusqu'à 200 % et au-delà. */
 .hero h1 { overflow-wrap: anywhere; }
-.wrap, .wrap > *, .field, .field > *, .modal-head > div, .modal-body, .a11y-panel > *, .email-preferences legend { min-width: 0; max-width: 100%; }
+/* :where() : spécificité nulle, pour ne pas écraser les tailles minimales des composants (ex. bouton menu 44 px). */
+.wrap, :where(.wrap > *), .field, .field > *, .modal-head > div, .modal-body, .a11y-panel > *, .email-preferences legend { min-width: 0; max-width: 100%; }
 .modal-head > div, .modal-body, .a11y-panel, .ticket, .photo-note { overflow-wrap: anywhere; }
 .btn, .chip, .a11y-btn { white-space: normal; max-width: 100%; }
 @media (max-width: 767px) {
